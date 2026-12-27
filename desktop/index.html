@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src http: https:">
+    <title>Sailora - Operasional Kapal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="renderer.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">◒</span><span>sailora</span></div>
+        <p class="sidebar-label">OPERASIONAL</p>
+        <div class="nav-item active"><span>▤</span> Pemantauan kapal</div>
+        <div class="sidebar-note">
+          <span class="note-icon">i</span>
+          <strong>Data tersinkron</strong>
+          <p>Perubahan disimpan ke server pusat dan digunakan bersama Web serta Mobile.</p>
+        </div>
+        <div class="sidebar-footer">Sailora Desktop<br><span>Petugas operasional</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">WORKSPACE / OPERASIONAL</p>
+            <h1>Pemantauan kapal</h1>
+          </div>
+          <button class="button button-secondary" id="refresh-button" type="button"><span>↻</span> Muat ulang</button>
+        </header>
+
+        <section class="connection panel">
+          <div>
+            <strong>Koneksi REST API</strong>
+            <p>Masukkan alamat server yang menjalankan API penyewaan kapal.</p>
+          </div>
+          <form id="connection-form" class="connection-form">
+            <input id="api-url" type="url" aria-label="Alamat API" required>
+            <button class="button button-primary" type="submit">Hubungkan</button>
+          </form>
+        </section>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <section class="stats-grid" aria-label="Ringkasan operasional">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><span>Total armada</span><strong id="total-ships">—</strong></div></article>
+          <article class="stat-card"><span class="stat-icon teal">◷</span><div><span>Sedang disewa</span><strong id="active-rentals">—</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">◉</span><div><span>Tidak tersedia</span><strong id="unavailable-ships">—</strong></div></article>
+          <article class="stat-card"><span class="stat-icon purple">⚒</span><div><span>Perbaikan</span><strong id="maintenance-ships">—</strong></div></article>
+        </section>
+
+        <section class="panel section-panel">
+          <div class="section-heading">
+            <div><h2>Kapal yang sedang disewa</h2><p>Daftar transaksi aktif, pelanggan, dan periode penyewaan.</p></div>
+            <span class="section-count" id="rental-count">0 transaksi</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>KAPAL</th><th>PELANGGAN</th><th>WAKTU SEWA</th><th>PENGEMBALIAN</th><th>STATUS PESANAN</th></tr></thead>
+              <tbody id="rentals-body"><tr><td class="empty" colspan="5">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section-panel fleet-panel">
+          <div class="section-heading">
+            <div><h2>Status operasional & catatan kapal</h2><p>Atur status menjadi tidak tersedia atau perbaikan, lalu simpan catatan petugas.</p></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>KAPAL</th><th>STATUS SAAT INI</th><th>UBAH STATUS</th><th>CATATAN KAPAL</th><th></th></tr></thead>
+              <tbody id="ships-body"><tr><td class="empty" colspan="5">Memuat data...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <footer class="page-footer">Sailora · Sistem Manajemen Penyewaan Kapal</footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "sailora-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi desktop operasional penyewaan kapal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true
+  }
+}
